@@ -1,3 +1,4 @@
+
 import express from "express";
 import { Low } from "lowdb";
 import { JSONFile } from "lowdb/node";
@@ -8,7 +9,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+
+// Railway provides PORT automatically.
+// When running locally, the app uses port 3000.
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
@@ -112,8 +116,10 @@ app.post("/api/flights", async (req, res) => {
     return res.status(400).json({ error: "Choose two different airports." });
   }
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-      Number.isNaN(Date.parse(`${date}T00:00:00`))) {
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    Number.isNaN(Date.parse(`${date}T00:00:00`))
+  ) {
     return res.status(400).json({ error: "Please enter a valid date." });
   }
 
@@ -147,6 +153,7 @@ app.get("/api/stats", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Flight Atlas running at http://localhost:${PORT}`);
+// Listen on all network interfaces so Railway can access the app.
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Flight Atlas running on port ${PORT}`);
 });
