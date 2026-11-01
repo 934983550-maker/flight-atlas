@@ -1,0 +1,14 @@
+{
+  "flights": [
+    {
+      "id": "1793521771916",
+      "flightNumber": "SQ 024",
+      "airline": "Singapore Airline",
+      "aircraft": "A350-900",
+      "from": "SIN",
+      "to": "JFK",
+      "date": "2026-06-26",
+      "createdAt": "2026-11-01T08:29:31.916Z"
+    }
+  ]
+}

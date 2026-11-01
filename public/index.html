@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Flight Atlas — Your Journeys, Visualized</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">FLIGHT<span>ATLAS</span></a>
+    <span class="top-label">YOUR JOURNEYS, VISUALIZED.</span>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">A COMMUNITY-POWERED FLIGHT JOURNAL</p>
+        <h1>Every flight tells<br>a <span>story.</span></h1>
+        <p class="hero-description">
+          Record your journeys. Explore the routes. Discover the world through flights.
+        </p>
+      </div>
+      <div class="hero-decoration">✈</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">FLIGHTS LOGGED</span>
+        <strong id="totalFlights">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">UNIQUE ROUTES</span>
+        <strong id="totalRoutes">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">AIRLINES</span>
+        <strong id="totalAirlines">0</strong>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">GLOBAL OVERVIEW</p>
+        <h2>Explore the world</h2>
+      </div>
+      <span class="map-status"><i></i> FLIGHT ATLAS MAP</span>
+    </section>
+
+    <section class="map-panel">
+      <div class="map-toolbar">
+        <span>GLOBAL FLIGHT NETWORK</span>
+        <span class="map-hint">Illustrative routes · Not live tracking</span>
+      </div>
+
+      <div class="map-wrap">
+        <svg id="worldMap" viewBox="0 0 1000 520"
+             role="img" aria-label="World map with recorded flight routes">
+          <defs>
+            <radialGradient id="oceanGlow">
+              <stop offset="0%" stop-color="#142d40"/>
+              <stop offset="100%" stop-color="#081622"/>
+            </radialGradient>
+            <filter id="routeGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <rect width="1000" height="520" fill="url(#oceanGlow)"/>
+          <g id="graticuleLayer"></g>
+          <g id="landLayer"></g>
+          <g id="routeLayer"></g>
+          <g id="airportLayer"></g>
+          <g id="planeLayer"></g>
+        </svg>
+
+        <div id="mapLoading" class="map-loading">
+          <span class="loading-dot"></span>
+          Loading world map...
+        </div>
+      </div>
+
+      <div class="map-legend">
+        <span><i class="legend-airport"></i> Airport</span>
+        <span><i class="legend-route"></i> Logged route</span>
+        <span><i class="legend-plane">✈</i> Aircraft animation</span>
+      </div>
+
+      <div id="routeInfo" class="route-info">
+        Select a route on the map to explore a flight.
+      </div>
+    </section>
+
+    <section class="content-grid">
+
+      <section class="form-panel">
+        <p class="eyebrow">ADD TO YOUR ATLAS</p>
+        <h2>Log a flight</h2>
+        <p class="muted">Add a journey to your flight history.</p>
+
+        <form id="flightForm">
+          <label>
+            Flight number
+            <input id="flightNumber" placeholder="e.g. SQ 318" required>
+          </label>
+
+          <label>
+            Airline
+            <input id="airline" placeholder="e.g. Singapore Airlines" required>
+          </label>
+
+          <label>
+            Aircraft
+            <input id="aircraft" placeholder="e.g. Airbus A350-900" required>
+          </label>
+
+          <div class="airport-row">
+            <label>
+              From
+              <select id="from" required></select>
+            </label>
+            <div class="route-arrow">→</div>
+            <label>
+              To
+              <select id="to" required></select>
+            </label>
+          </div>
+
+          <label>
+            Flight date
+            <input id="date" type="date" required>
+          </label>
+
+          <button type="submit" id="submitButton">
+            ADD FLIGHT <span>↗</span>
+          </button>
+
+          <p id="formMessage" class="form-message"></p>
+        </form>
+      </section>
+
+      <section class="leaderboard-panel">
+        <p class="eyebrow">COMMUNITY INSIGHTS</p>
+        <h2>Flight statistics</h2>
+
+        <div class="leaderboard-block">
+          <h3>Most logged routes</h3>
+          <div id="routeStats" class="ranking-list"></div>
+        </div>
+
+        <div class="leaderboard-block">
+          <h3>Most logged aircraft</h3>
+          <div id="aircraftStats" class="ranking-list"></div>
+        </div>
+
+        <div class="leaderboard-block">
+          <h3>Most logged airlines</h3>
+          <div id="airlineStats" class="ranking-list"></div>
+        </div>
+      </section>
+
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RECENT ACTIVITY</p>
+          <h2>Flight history</h2>
+        </div>
+        <span id="historyCount" class="history-count">0 RECORDS</span>
+      </div>
+
+      <div id="flightHistory" class="history-list"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>FLIGHT ATLAS</span>
+    <span>MADE TO EXPLORE.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "flight-atlas",
+  "version": "3.0.0",
+  "description": "A community-powered flight logging and visualization platform",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lowdb": "^7.0.1"
+  }
+}
