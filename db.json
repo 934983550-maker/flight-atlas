@@ -1,14 +1,69 @@
 {
   "flights": [
     {
-      "id": "1793521771916",
-      "flightNumber": "SQ 024",
-      "airline": "Singapore Airline",
-      "aircraft": "A350-900",
-      "from": "SIN",
+      "id": "1796550446483",
+      "flightNumber": "B6 16",
+      "airline": "JetBlue",
+      "aircraft": "A321",
+      "from": "SFO",
       "to": "JFK",
-      "date": "2026-06-26",
-      "createdAt": "2026-11-01T08:29:31.916Z"
+      "date": "2026-11-27",
+      "userName": "Janice Vuong",
+      "cohort": "Cohort G · Guava",
+      "userColor": "#ffd166",
+      "createdAt": "2026-12-06T09:47:26.483Z"
+    },
+    {
+      "id": "1796550763176",
+      "flightNumber": "B6 603",
+      "airline": "JetBlue",
+      "aircraft": "A321",
+      "from": "JFK",
+      "to": "YVR",
+      "date": "2026-02-03",
+      "userName": "Queenie Wu",
+      "cohort": "Cohort F · Fungi",
+      "userColor": "#56d9e9",
+      "createdAt": "2026-12-06T09:52:43.176Z"
+    },
+    {
+      "id": "1796551391764",
+      "flightNumber": "CX 844",
+      "airline": "Cathay Pacific",
+      "aircraft": "A359",
+      "from": "HKG",
+      "to": "JFK",
+      "date": "2026-07-01",
+      "userName": "Taixi Wang",
+      "cohort": "Cohort G · Guava",
+      "userColor": "#ff0000",
+      "createdAt": "2026-12-06T10:03:11.764Z"
+    },
+    {
+      "id": "1796551444808",
+      "flightNumber": "AA 118",
+      "airline": "American Airlines",
+      "aircraft": "Boeing 787-8",
+      "from": "LAX",
+      "to": "JFK",
+      "date": "2026-07-01",
+      "userName": "James Marshall",
+      "cohort": "Cohort G · Guava",
+      "userColor": "#b388ff",
+      "createdAt": "2026-12-06T10:04:04.808Z"
+    },
+    {
+      "id": "1796552965189",
+      "flightNumber": "QF 001",
+      "airline": "Qantas",
+      "aircraft": "Airbus A380-800",
+      "from": "SIN",
+      "to": "LHR",
+      "date": "2025-02-08",
+      "userName": "Taixi Wang",
+      "cohort": "Cohort G · Guava",
+      "userColor": "#ff0000",
+      "createdAt": "2026-12-06T10:29:25.189Z"
     }
   ]
 }

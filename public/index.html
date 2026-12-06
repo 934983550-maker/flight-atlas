@@ -3,36 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Flight Atlas — Your Journeys, Visualized</title>
-
+  <title>Flight Atlas — IMA Low-Res Community Journal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
-
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 </head>
-
 <body>
+  <!-- IMA Low-Res Access Gate -->
+  <div id="authGate" style="position:fixed;inset:0;z-index:999;background:rgba(7,19,30,0.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:100%;max-width:420px;background:#0d1e2c;border:1px solid rgba(86,217,233,0.28);border-radius:16px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+      <div class="eyebrow" style="margin-bottom:8px;">IMA LOW-RES · NYC / BERLIN / SHANGHAI</div>
+      <h2 style="margin:0 0 10px;font-size:26px;">Welcome to Flight Atlas</h2>
+      <p class="muted" style="margin:0 0 22px;font-size:13px;line-height:1.6;">
+        A shared flight memory map made for the IMA Low-Res community. Enter our community code to log flights, or explore in guest preview.
+      </p>
+      <form id="authForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input id="passcodeInput" type="password" placeholder="Enter IMA access code" autocomplete="off" required>
+        <button type="submit" id="unlockButton" style="margin-top:2px;">ENTER ATLAS <span>↗</span></button>
+        <button type="button" id="guestButton" style="margin-top:0;background:transparent;color:#8ea9bc;border:1px solid rgba(150,190,215,0.2);">
+          GUEST PREVIEW (READ-ONLY)
+        </button>
+        <p id="authMessage" class="form-message error" style="margin:4px 0 0;min-height:18px;"></p>
+      </form>
+    </div>
+  </div>
+
   <header class="topbar">
     <a class="brand" href="#">FLIGHT<span>ATLAS</span></a>
-    <span class="top-label">YOUR JOURNEYS, VISUALIZED.</span>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="top-label">IMA LOW-RES</span>
+      <button type="button" id="switchAccessBtn" style="display:none;width:auto;height:28px;margin:0;padding:0 10px;font-size:10px;border-radius:6px;background:#132838;color:#56d9e9;border:1px solid rgba(86,217,233,.35);">
+        UNLOCK EDITING
+      </button>
+    </div>
   </header>
 
   <main class="container">
-
     <section class="hero">
       <div>
-        <p class="eyebrow">A COMMUNITY-POWERED FLIGHT JOURNAL</p>
+        <p class="eyebrow">A GIFT FOR IMA LOW-RES · NYC · BERLIN · SHANGHAI</p>
         <h1>Every flight tells<br>a <span>story.</span></h1>
         <p class="hero-description">
-          Record your journeys. Explore the routes. Discover the world through flights.
+          Track where our cohorts fly between residencies and beyond. Record your journeys, explore overlapping skies, and see how our community connects across the world.
         </p>
       </div>
       <div class="hero-decoration">✈</div>
+    </section>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 28px;padding:18px 22px;background:var(--panel);border:1px solid var(--border);border-radius:13px;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">01 · FOR IMA LOW-RES</div>
+        <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">
+          Built for IMA Low-Res students, alumni, and faculty flying between New York, Berlin, Shanghai, and home cities worldwide.
+        </p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">02 · LOG YOUR PATH</div>
+        <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">
+          Pick your cohort and signature color, search from 7,900+ global airports, or use smart Auto-fill with your flight number.
+        </p>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">03 · EXPLORE &amp; ZOOM</div>
+        <p class="muted" style="margin:0;font-size:13px;line-height:1.5;">
+          Watch flights unfold one landing at a time, filter by residency city, cohort, traveler, or year, and zoom in to explore regional hubs.
+        </p>
+      </div>
     </section>
 
     <section class="stats-grid">
@@ -55,17 +94,35 @@
         <p class="eyebrow">GLOBAL OVERVIEW</p>
         <h2>Explore the world</h2>
       </div>
-      <span class="map-status"><i></i> FLIGHT ATLAS MAP</span>
+      <span class="map-status"><i></i> IMA LOW-RES MAP</span>
     </section>
 
     <section class="map-panel">
-      <div class="map-toolbar">
-        <span>GLOBAL FLIGHT NETWORK</span>
-        <span class="map-hint">Illustrative routes · Not live tracking</span>
+      <div class="map-toolbar" style="flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="hub-btn" data-hub="ALL" style="width:auto;height:28px;margin:0;padding:0 10px;font-size:10px;border-radius:6px;background:#56d9e9;color:#07131e;border:1px solid #56d9e9;font-weight:700;">ALL</button>
+          <button type="button" class="hub-btn" data-hub="NYC" style="width:auto;height:28px;margin:0;padding:0 10px;font-size:10px;border-radius:6px;background:#132838;color:#8ea9bc;border:1px solid rgba(150,190,215,.22);">→ NYC</button>
+          <button type="button" class="hub-btn" data-hub="BER" style="width:auto;height:28px;margin:0;padding:0 10px;font-size:10px;border-radius:6px;background:#132838;color:#8ea9bc;border:1px solid rgba(150,190,215,.22);">→ BERLIN</button>
+          <button type="button" class="hub-btn" data-hub="SHA" style="width:auto;height:28px;margin:0;padding:0 10px;font-size:10px;border-radius:6px;background:#132838;color:#8ea9bc;border:1px solid rgba(150,190,215,.22);">→ SHANGHAI</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <select id="cohortFilter" aria-label="Filter by cohort" style="width:auto;height:28px;padding:0 8px;font-size:11px;border-radius:6px;background:#0d1e2c;border:1px solid rgba(150,190,215,.22);color:#edf5fa;">
+            <option value="ALL">All Cohorts</option>
+          </select>
+          <select id="travelerFilter" aria-label="Filter by traveler" style="width:auto;height:28px;padding:0 8px;font-size:11px;border-radius:6px;background:#0d1e2c;border:1px solid rgba(150,190,215,.22);color:#edf5fa;">
+            <option value="ALL">All Travelers</option>
+          </select>
+          <select id="yearFilter" aria-label="Filter by year" style="width:auto;height:28px;padding:0 8px;font-size:11px;border-radius:6px;background:#0d1e2c;border:1px solid rgba(150,190,215,.22);color:#edf5fa;">
+            <option value="ALL">All Years</option>
+          </select>
+          <button type="button" id="timelineToggle" style="width:auto;height:28px;margin:0;padding:0 12px;font-size:10px;border-radius:6px;background:#132838;color:#56d9e9;border:1px solid rgba(86,217,233,.35);">
+            TIMELINE: ON
+          </button>
+        </div>
       </div>
 
-      <div class="map-wrap">
-        <svg id="worldMap" viewBox="0 0 1000 520"
+      <div class="map-wrap" style="position:relative;">
+        <svg id="worldMap" viewBox="0 0 1000 520" style="cursor:grab;"
              role="img" aria-label="World map with recorded flight routes">
           <defs>
             <radialGradient id="oceanGlow">
@@ -80,76 +137,118 @@
               </feMerge>
             </filter>
           </defs>
-
           <rect width="1000" height="520" fill="url(#oceanGlow)"/>
-          <g id="graticuleLayer"></g>
-          <g id="landLayer"></g>
-          <g id="routeLayer"></g>
-          <g id="airportLayer"></g>
-          <g id="planeLayer"></g>
+          <g id="mapViewport">
+            <g id="graticuleLayer"></g>
+            <g id="landLayer"></g>
+            <g id="routeLayer"></g>
+            <g id="airportLayer"></g>
+            <g id="planeLayer"></g>
+            <g id="labelLayer"></g>
+          </g>
         </svg>
+
+        <!-- Map Zoom Controls -->
+        <div style="position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:10;">
+          <button type="button" id="zoomInBtn" title="Zoom in" style="width:32px;height:32px;margin:0;padding:0;border-radius:8px;background:rgba(13,30,44,0.9);color:#edf5fa;border:1px solid rgba(150,190,215,0.28);font-size:16px;line-height:1;">+</button>
+          <button type="button" id="zoomOutBtn" title="Zoom out" style="width:32px;height:32px;margin:0;padding:0;border-radius:8px;background:rgba(13,30,44,0.9);color:#edf5fa;border:1px solid rgba(150,190,215,0.28);font-size:16px;line-height:1;">−</button>
+          <button type="button" id="zoomResetBtn" title="Reset view" style="width:32px;height:32px;margin:0;padding:0;border-radius:8px;background:rgba(13,30,44,0.9);color:#56d9e9;border:1px solid rgba(150,190,215,0.28);font-size:13px;line-height:1;">⟲</button>
+        </div>
 
         <div id="mapLoading" class="map-loading">
           <span class="loading-dot"></span>
           Loading world map...
         </div>
       </div>
-
       <div class="map-legend">
-        <span><i class="legend-airport"></i> Airport</span>
-        <span><i class="legend-route"></i> Logged route</span>
-        <span><i class="legend-plane">✈</i> Aircraft animation</span>
+        <span><i class="legend-airport"></i> Airport (zoom in for more)</span>
+        <span><i class="legend-route"></i> Memory path</span>
+        <span><i class="legend-plane">✈</i> Lands before next flight</span>
       </div>
-
       <div id="routeInfo" class="route-info">
         Select a route on the map to explore a flight.
       </div>
     </section>
 
     <section class="content-grid">
-
       <section class="form-panel">
-        <p class="eyebrow">ADD TO YOUR ATLAS</p>
+        <p class="eyebrow">ADD TO THE IMA ATLAS</p>
         <h2>Log a flight</h2>
-        <p class="muted">Add a journey to your flight history.</p>
+        <p id="guestNotice" class="muted">Add a journey to our community flight history.</p>
 
         <form id="flightForm">
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px;">
+            <label>
+              Your full name
+              <input id="userName" placeholder="e.g. Taixi Wang" required>
+            </label>
+            <label>
+              Cohort
+              <select id="cohort">
+                <option value="Cohort G · Guava" selected>Cohort G · Guava</option>
+                <option value="Cohort F · Fungi">Cohort F · Fungi</option>
+                <option value="Alumni">Alumni</option>
+                <option value="Faculty / Staff">Faculty / Staff</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Route color
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;">
+              <button type="button" class="color-swatch" data-color="#56d9e9" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#56d9e9;border:2px solid #fff;"></button>
+              <button type="button" class="color-swatch" data-color="#ff7eb6" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#ff7eb6;border:2px solid transparent;"></button>
+              <button type="button" class="color-swatch" data-color="#ffd166" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#ffd166;border:2px solid transparent;"></button>
+              <button type="button" class="color-swatch" data-color="#7bf1a8" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#7bf1a8;border:2px solid transparent;"></button>
+              <button type="button" class="color-swatch" data-color="#b388ff" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#b388ff;border:2px solid transparent;"></button>
+              <button type="button" class="color-swatch" data-color="#ff9f68" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#ff9f68;border:2px solid transparent;"></button>
+              <button type="button" class="color-swatch" data-color="#4cc9f0" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#4cc9f0;border:2px solid transparent;"></button>
+              <button type="button" class="color-swatch" data-color="#ff6b6b" style="width:24px;height:24px;border-radius:50%;padding:0;margin:0;background:#ff6b6b;border:2px solid transparent;"></button>
+              <input id="userColor" type="color" value="#56d9e9" title="Custom color" style="width:36px;height:28px;padding:2px;cursor:pointer;background:#081622;border:1px solid rgba(150,190,215,.25);border-radius:6px;">
+            </div>
+            <span class="muted" style="font-size:11px;line-height:1.4;display:block;">
+              Bright colors stand out best on the dark map. Very dark colors are automatically brightened for readability.
+            </span>
+          </label>
+
           <label>
             Flight number
-            <input id="flightNumber" placeholder="e.g. SQ 318" required>
+            <div style="display:flex;gap:8px;">
+              <input id="flightNumber" placeholder="e.g. MU587 or SQ318" required>
+              <button type="button" id="lookupButton" style="height:44px;padding:0 14px;font-size:11px;white-space:nowrap;background:#132838;color:#56d9e9;border:1px solid rgba(150,190,215,.2);">AUTO-FILL</button>
+            </div>
+            <span class="muted" style="font-size:11px;line-height:1.4;margin-top:4px;display:block;">
+              Auto-fill checks community history, live schedules, and 100+ airline codes. Codeshare flights or past/future dates may occasionally need quick manual edits.
+            </span>
           </label>
-
           <label>
             Airline
-            <input id="airline" placeholder="e.g. Singapore Airlines" required>
+            <input id="airline" placeholder="e.g. China Eastern Airlines" required>
           </label>
-
           <label>
             Aircraft
-            <input id="aircraft" placeholder="e.g. Airbus A350-900" required>
+            <input id="aircraft" placeholder="e.g. Boeing 777-300ER" required>
           </label>
-
           <div class="airport-row">
             <label>
-              From
-              <select id="from" required></select>
+              From (IATA or city)
+              <input id="from" list="airportList" placeholder="e.g. PVG" autocomplete="off" required>
             </label>
             <div class="route-arrow">→</div>
             <label>
-              To
-              <select id="to" required></select>
+              To (IATA or city)
+              <input id="to" list="airportList" placeholder="e.g. JFK" autocomplete="off" required>
             </label>
           </div>
+          <datalist id="airportList"></datalist>
 
           <label>
             Flight date
             <input id="date" type="date" required>
           </label>
-
           <button type="submit" id="submitButton">
             ADD FLIGHT <span>↗</span>
           </button>
-
           <p id="formMessage" class="form-message"></p>
         </form>
       </section>
@@ -157,23 +256,19 @@
       <section class="leaderboard-panel">
         <p class="eyebrow">COMMUNITY INSIGHTS</p>
         <h2>Flight statistics</h2>
-
         <div class="leaderboard-block">
           <h3>Most logged routes</h3>
           <div id="routeStats" class="ranking-list"></div>
         </div>
-
         <div class="leaderboard-block">
           <h3>Most logged aircraft</h3>
           <div id="aircraftStats" class="ranking-list"></div>
         </div>
-
         <div class="leaderboard-block">
           <h3>Most logged airlines</h3>
           <div id="airlineStats" class="ranking-list"></div>
         </div>
       </section>
-
     </section>
 
     <section class="history-section">
@@ -184,17 +279,22 @@
         </div>
         <span id="historyCount" class="history-count">0 RECORDS</span>
       </div>
-
       <div id="flightHistory" class="history-list"></div>
+      <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;">
+        <button type="button" id="loadMoreBtn" style="display:none;width:auto;padding:0 20px;height:36px;font-size:11px;background:#132838;color:#56d9e9;border:1px solid rgba(86,217,233,.35);">
+          SHOW MORE RECORDS
+        </button>
+        <button type="button" id="showLessBtn" style="display:none;width:auto;padding:0 20px;height:36px;font-size:11px;background:transparent;color:#8ea9bc;border:1px solid rgba(150,190,215,.25);">
+          SHOW LESS
+        </button>
+      </div>
     </section>
-
   </main>
 
   <footer>
-    <span>FLIGHT ATLAS</span>
-    <span>MADE TO EXPLORE.</span>
+    <span>FLIGHT ATLAS · CREATED BY TAIXI WANG</span>
+    <span>IMA LOW-RES · NYC · BERLIN · SHANGHAI</span>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>

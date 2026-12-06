@@ -1,0 +1,11 @@
+# Environment variables and secrets (prevent API key leaks)
+.env
+.env.local
+
+# Dependencies (reinstalled automatically by Railway during deployment)
+node_modules/
+
+# OS and log files
+.DS_Store
+Thumbs.db
+npm-debug.log*
